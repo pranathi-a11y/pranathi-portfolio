@@ -133,3 +133,5 @@ html.night{--bg:#1d1920;--ivory:#29232a;--blush:#492e3a;--sage:#29362f;--lav:#35
 .journal .proj>*{min-width:0}
 .night .burger,.night .more,.night .v small{color:var(--ink)}
 @media(max-width:520px){.journal .pv{overflow:auto}.tabs button{font-size:.8rem}}
+.hero h1{text-wrap:balance}
+.external::after{content:"";display:inline-block;width:.65em;height:.65em;margin-left:.28em;background:linear-gradient(-45deg,transparent 44%,currentColor 45% 55%,transparent 56%);border-top:1px solid;border-right:1px solid}

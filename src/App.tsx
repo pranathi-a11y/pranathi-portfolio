@@ -82,7 +82,7 @@ export default function App() {
             <h1>Making things work, one line at a time.</h1>
             <p className="lead">I'm Pranathi, a Computer Science and Engineering student working across backend development, REST APIs, and AI-powered applications.</p>
             <div className="btns"><a className="btn dark" href="#projects">View Projects</a><a className="btn" href="#contact">Get in Touch</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a></div>
-            <p className="small"><a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a> · <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
+            <p className="small"><a className="external" href={contact.github} target="_blank" rel="noreferrer">GitHub</a> · <a className="external" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></p>
           </div>
           <div className="photo"><div className="blob" aria-hidden="true" /><p className="hand ph">The human behind the commits.</p><img src="/portrait.webp" alt="Portrait of Pranathi" width="899" height="1599" /></div>
         </div></section>
@@ -112,7 +112,7 @@ export default function App() {
                 <button className="more" aria-expanded={more === p.id} aria-controls={`d-${p.id}`} onClick={() => setMore(more === p.id ? null : p.id)}>{more === p.id ? 'Hide details −' : 'Technical details +'}</button>
                 <div id={`d-${p.id}`} className={`det ${more === p.id ? 'show' : ''}`}><ul>{p.detail.map(d => <li key={d}>{d}</li>)}</ul></div>
                 <p className="stack">{p.stack.join(' · ')}</p>
-                <a className="link" href={p.repo} target="_blank" rel="noreferrer">View on GitHub ↗<span className="sr"> ({p.title})</span></a>
+                <a className="link external" href={p.repo} target="_blank" rel="noreferrer">View on GitHub<span className="sr"> ({p.title})</span></a>
               </div>
               <button className="corner" aria-label={i===projects.length-1?'First project':'Next project'} onClick={()=>turn((i+1)%projects.length)}/>
             </article>))}
@@ -140,17 +140,17 @@ export default function App() {
               <div className="chips">{g.items.map(([n, note]) => note
                 ? <button key={n} className="on" aria-pressed={sk[g.group] === n} onClick={() => setSk({ ...sk, [g.group]: sk[g.group] === n ? '' : n })}>{n}</button>
                 : <span key={n} className="off">{n}</span>)}</div>
-              {sk[g.group] && (() => { const it = g.items.find(x => x[0] === sk[g.group])!; return <p className="sknote" aria-live="polite">{it[1]} <a href={`#${it[2]}`}>See it ↗</a></p> })()}</div>))}</div>
+              {sk[g.group] && (() => { const it = g.items.find(x => x[0] === sk[g.group])!; return <p className="sknote" aria-live="polite">{it[1]} <a className="external" href={`#${it[2]}`}>See it</a></p> })()}</div>))}</div>
         </div></section>
 
         <section id="contact" className="sec c-blue"><div className="wrap center rv">
           <p className="label">Contact</p><h2>Get in touch.</h2>
           <p className="lead">For internships, backend or AI engineering roles, or a technical conversation, email is the quickest way to reach me.</p>
           <p className="big"><a href={contact.tel}>{contact.phone}</a><br /><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-          <div className="btns c"><a className="btn dark" href={`mailto:${contact.email}`}>Email Me</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a><a className="btn" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a><a className="btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+          <div className="btns c"><a className="btn dark" href={`mailto:${contact.email}`}>Email Me</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a><a className="btn external" href={contact.github} target="_blank" rel="noreferrer">GitHub</a><a className="btn external" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div>
         </div></section>
       </main>
-      <footer><div className="wrap foot"><span>© {new Date().getFullYear()} Pranathi C.</span><span>You made it to the footer. That's further than most tabs get.</span><span><a href={contact.github} target="_blank" rel="noreferrer">GitHub</a> · <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></span></div></footer>
+      <footer><div className="wrap foot"><span>© {new Date().getFullYear()} Pranathi C.</span><span>You made it to the footer. That's further than most tabs get.</span><span><a className="external" href={contact.github} target="_blank" rel="noreferrer">GitHub</a> · <a className="external" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></span></div></footer>
       {egg && <div className="egg" role="status"><p>Cheat code accepted. No extra lives, but the resume is one click away.</p><a href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a><button onClick={() => setEgg(false)} aria-label="Dismiss">×</button></div>}
     </>
   )
