@@ -1,3 +1,4 @@
+import { Cord, Effects, ripple, shatter } from './Effects'
 import { useEffect, useRef, useState } from 'react'
 import { contact, projects, skills, beyond } from './content'
 import Visual from './Visual'
@@ -11,6 +12,40 @@ export default function App() {
   const [more, setMore] = useState<string | null>(null)
   const [sk, setSk] = useState<Record<string, string>>({})
   const [egg, setEgg] = useState(false)
+  const [page,setPage] = useState(0)
+  const turn = (next:number) => {
+    if(next===page)return
+    const old=document.querySelector<HTMLElement>('.journal article:not([hidden])')
+    if(old && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const sheet=old.cloneNode(true) as HTMLElement
+      sheet.removeAttribute('id')
+      sheet.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
+      sheet.setAttribute('inert','')
+      sheet.classList.add('turning')
+      old.parentElement!.append(sheet)
+      const left=next>page
+      sheet.style.transformOrigin=left?'left center':'right center'
+      sheet.animate([
+        {transform:'none',clipPath:'inset(0)',opacity:1},
+        {transform:'perspective(1400px) rotateY('+(left?-30:30)+'deg)',clipPath:left?'inset(0 24% 0 0)':'inset(0 0 0 24%)',opacity:1,offset:.48},
+        {transform:'perspective(1400px) rotateY('+(left?-86:86)+'deg)',opacity:0}
+      ],{duration:490,easing:'ease-in-out'}).onfinish=()=>sheet.remove()
+    }
+    setPage(next)
+    if(location.hash.startsWith('#proj-'))history.replaceState(null,'','#projects')
+    if(old && old.getBoundingClientRect().top<55)document.getElementById('journal')?.scrollIntoView()
+  }
+  useEffect(()=>{
+    const follow=()=>{
+      const i=projects.findIndex(p=>location.hash==='#proj-'+p.id)
+      if(i<0)return
+      setPage(i)
+      requestAnimationFrame(()=>document.getElementById('journal')?.scrollIntoView())
+    }
+    follow()
+    window.addEventListener('hashchange',follow)
+    return ()=>window.removeEventListener('hashchange',follow)
+  },[])
   const seq = useRef(0)
   useEffect(() => {
     const code = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']
@@ -40,7 +75,7 @@ export default function App() {
         <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="menu" aria-label="Primary" className={open ? 'open' : ''}>{nav.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>{l}</a>)}</nav>
       </div></header>
-      <main id="main">
+      <Cord/><Effects/><main id="main">
         <section id="top" className="hero c-blush"><div className="wrap herogrid">
           <div>
             <p className="label">Computer Science &amp; Engineering · Backend · AI applications</p>
@@ -64,8 +99,11 @@ export default function App() {
 
         <section id="projects" className="sec"><div className="wrap">
           <p className="label">Selected work</p><h2>Projects</h2><p className="lead">Four projects, each with a different kind of bug.</p>
+          <div id="journal">
+          <div className="tabs">{projects.map((p,i)=><button key={p.id} aria-pressed={page===i} onClick={()=>turn(i)}>{p.title}</button>)}</div>
+          <div className="journal">
           {projects.map((p, i) => (
-            <article key={p.id} id={`proj-${p.id}`} className={`proj rv t-${p.tone} ${i === 0 ? 'feat' : ''} ${i % 2 ? 'flip' : ''}`}>
+            <article hidden={i!==page} key={p.id} id={`proj-${p.id}`} className={`proj t-${p.tone} ${i === 0 ? 'feat' : ''} ${i % 2 ? 'flip' : ''}`}>
               <div className={`pv pv-${p.id}`}><Visual id={p.id} /></div>
               <div className="pt">
                 <p className="label">{p.n} · {p.label}</p>
@@ -76,7 +114,9 @@ export default function App() {
                 <p className="stack">{p.stack.join(' · ')}</p>
                 <a className="link" href={p.repo} target="_blank" rel="noreferrer">View on GitHub ↗<span className="sr"> ({p.title})</span></a>
               </div>
+              <button className="corner" aria-label={i===projects.length-1?'First project':'Next project'} onClick={()=>turn((i+1)%projects.length)}/>
             </article>))}
+          </div></div>
         </div></section>
 
         <section id="experience" className="sec c-sage"><div className="wrap two rv">
@@ -89,10 +129,10 @@ export default function App() {
         <section id="beyond" className="sec c-peach"><div className="wrap rv">
           <p className="label">Beyond Code</p><h2>Plot twist: I have hobbies.</h2><p className="lead">A small scrapbook of what happens when the laptop is closed.</p>
           <div className="scrap">{beyond.map((b, i) => (
-            <div key={b.t} tabIndex={0} className={`panel t-${b.tone} ${b.cls} k-${b.id}`}><span className="num">0{i + 1}</span><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d={b.g} /></svg><h3>{b.t}</h3><p>{b.d}</p><p className="hand note">{b.note}</p></div>))}</div>
+            <div role="button" onClick={e=>shatter(e.currentTarget)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shatter(e.currentTarget)}}} key={b.t} tabIndex={0} className={`panel t-${b.tone} ${b.cls} k-${b.id}`}><span className="num">0{i + 1}</span><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d={b.g} /></svg><h3>{b.t}</h3><p>{b.d}</p><p className="hand note">{b.note}</p></div>))}</div>
         </div></section>
 
-        <section id="skills" className="sec c-sage2"><div className="wrap rv">
+        <section onClick={e=>{const r=(e.target as HTMLElement).getBoundingClientRect();ripple(e.currentTarget,e.detail?e.clientX:r.left+r.width/2,e.detail?e.clientY:r.top+r.height/2)}} id="skills" className="sec c-sage2"><div className="wrap rv">
           <p className="label">Skills</p><h2>Tools I work with.</h2>
           <p className="small">Tools with a dot connect to a project or role. Select one to see how.</p>
           <div className="skills">{skills.map(g => (
