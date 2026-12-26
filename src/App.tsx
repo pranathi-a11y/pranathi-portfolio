@@ -44,12 +44,12 @@ export default function App() {
         <section id="top" className="hero c-blush"><div className="wrap herogrid">
           <div>
             <p className="label">Computer Science &amp; Engineering · Backend · AI applications</p>
-            <h1>I build backend systems and AI applications, error handling included.</h1>
+            <h1>Making things work, one line at a time.</h1>
             <p className="lead">I'm Pranathi, a Computer Science and Engineering student working across backend development, REST APIs, and AI-powered applications.</p>
-            <div className="btns"><a className="btn dark" href="#projects">View Projects</a><a className="btn" href="#contact">Get in Touch</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Résumé</a></div>
+            <div className="btns"><a className="btn dark" href="#projects">View Projects</a><a className="btn" href="#contact">Get in Touch</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a></div>
             <p className="small"><a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a> · <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
           </div>
-          <div className="photo"><div className="blob" aria-hidden="true" /><p className="hand ph">The human behind the commits.</p><img src="/pranathi.jpg" alt="Portrait of Pranathi" width="899" height="1599" /></div>
+          <div className="photo"><div className="blob" aria-hidden="true" /><p className="hand ph">The human behind the commits.</p><img src="/portrait.webp" alt="Portrait of Pranathi" width="899" height="1599" /></div>
         </div></section>
 
         <section id="about" className="sec c-ivory"><div className="wrap two rv">
@@ -58,7 +58,7 @@ export default function App() {
             <p>I'm a Computer Science and Engineering student at AMC Engineering College in Bengaluru, partway through the 2023–2027 degree. Most of what I build is backend or AI-related: the part of an app you never see, until it breaks.</p>
             <p>So far that has meant a career-guidance app, a honeypot that studies attackers, and a tool for analysing dental X-rays. From July to September 2026 I was a Backend Developer Intern at Crawl Crop India, working on a client's application.</p>
             <p className="hand">Origin story: no radioactive spider. Just a lot of compiler errors.</p>
-            <dl className="edu"><dt>Education</dt><dd><strong>AMC Engineering College</strong><br />B.E. Computer Science &amp; Engineering · 2023–2027<br />GPA 8.4/10</dd></dl>
+            <dl className="edu"><dt>Education</dt><dd><strong>AMC Engineering College</strong><br />B.E. Computer Science &amp; Engineering · 2023–2027<br />CGPA 8.26/10 (as of 6th semester)</dd></dl>
           </div>
         </div></section>
 
@@ -107,11 +107,12 @@ export default function App() {
           <p className="label">Contact</p><h2>Get in touch.</h2>
           <p className="lead">For internships, backend or AI engineering roles, or a technical conversation, email is the quickest way to reach me.</p>
           <p className="big"><a href={contact.tel}>{contact.phone}</a><br /><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-          <div className="btns c"><a className="btn dark" href={`mailto:${contact.email}`}>Email Me</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Résumé</a><a className="btn" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a><a className="btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+          <div className="btns c"><a className="btn dark" href={`mailto:${contact.email}`}>Email Me</a><a className="btn" href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a><a className="btn" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a><a className="btn" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
         </div></section>
       </main>
       <footer><div className="wrap foot"><span>© {new Date().getFullYear()} Pranathi C.</span><span>You made it to the footer. That's further than most tabs get.</span><span><a href={contact.github} target="_blank" rel="noreferrer">GitHub</a> · <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></span></div></footer>
-      {egg && <div className="egg" role="status"><p>Cheat code accepted. No extra lives, but the résumé is one click away.</p><a href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Résumé</a><button onClick={() => setEgg(false)} aria-label="Dismiss">×</button></div>}
+      {egg && <div className="egg" role="status"><p>Cheat code accepted. No extra lives, but the resume is one click away.</p><a href="/resume.pdf" download="Pranathi_C_Resume.pdf">Download Resume</a><button onClick={() => setEgg(false)} aria-label="Dismiss">×</button></div>}
     </>
   )
 }
+
