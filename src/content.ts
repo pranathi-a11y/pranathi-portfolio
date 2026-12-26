@@ -43,7 +43,7 @@ export const projects: Project[] = [
 export type Skill = [string, string?, string?]
 export const skills: { label: string; group: string; items: Skill[] }[] = [
   { label: 'Languages I can speak to computers.', group: 'Languages', items: [
-    ['Python', 'Backend and AI work in ShadowMesh, Student Compass and Forensic Dental Analysis.', 'projects'], ['Java'], ['C'],
+    ['Python', 'Backend and AI work in ShadowMesh, Student Compass and Forensic Dental Analysis.', 'projects'], ['Java'], ['TypeScript','Used for the React components in this portfolio.','top'], ['SQL'], ['C'],
     ['JavaScript', 'The language of TrustNet and the MERN-stack internship work.', 'experience'], ['HTML'], ['CSS']] },
   { label: 'The things running behind the scenes.', group: 'Frameworks & libraries', items: [
     ['FastAPI', 'The backend of Student Compass.', 'proj-compass'], ['React', 'Frontends of Student Compass and TrustNet.', 'proj-trustnet'],
@@ -55,10 +55,10 @@ export const skills: { label: string; group: string; items: Skill[] }[] = [
     ['Gemini API', 'One of the two model providers in Student Compass.', 'proj-compass'], ['Grok API', 'One of the two model providers in Student Compass.', 'proj-compass'],
     ['OpenRouter', 'Generates the bait files in ShadowMesh.', 'proj-shadowmesh'], ['REST APIs', 'Built and integrated during the Crawl Crop India internship.', 'experience']] },
   { label: 'Where the data lives.', group: 'Databases', items: [
-    ['MongoDB', 'TrustNet data layer and the MERN stack at Crawl Crop India.', 'proj-trustnet'], ['Elasticsearch', 'Stores ShadowMesh session telemetry, viewed through Kibana.', 'proj-shadowmesh']] },
+    ['PostgreSQL'], ['MongoDB', 'TrustNet data layer and the MERN stack at Crawl Crop India.', 'proj-trustnet'], ['Elasticsearch', 'Stores ShadowMesh session telemetry, viewed through Kibana.', 'proj-shadowmesh']] },
   { label: 'Containers & keeping things organised.', group: 'Developer tools', items: [
     ['Git'], ['GitHub'], ['Docker', 'Containerises the Cowrie honeypot stack in ShadowMesh.', 'proj-shadowmesh'], ['Postman'], ['VS Code']] },
-  { label: 'The fundamentals.', group: 'Core CS', items: [['Data Structures & Algorithms'], ['Object-Oriented Programming']] },
+  { label: 'The fundamentals.', group: 'Core CS', items: [['Data Structures & Algorithms'], ['Object-Oriented Programming'], ['Teamwork','Worked with the development team at Crawl Crop India.','experience']] },
 ]
 export const beyond = [
   { id: 'dance', t: 'Bharatanatyam', d: 'Rhythm, precision and a lot of remembered choreography. Everything lands on the beat, which turns out to be a useful habit.', note: 'counting beats, not sprints', tone: 'blush', cls: 'wide', g: 'M12 3c2 3 2 6 0 9-2-3-2-6 0-9zM4 12c3-1 6 0 8 3-3 1-6 0-8-3zM20 12c-3-1-6 0-8 3 3 1 6 0 8-3zM12 15v6' },
@@ -66,3 +66,21 @@ export const beyond = [
   { id: 'karate', t: 'Karate', d: 'Discipline and control, built from small repetitions.', note: 'the quiet kind of confidence', tone: 'lav', cls: '', g: 'M12 4a8 8 0 1 0 6 3' },
   { id: 'cr', t: 'Class Representative', d: 'During my engineering degree I was the link between classmates and faculty, which mostly meant passing things along and following up.', note: 'Subject: Re: Re: Reminder (again)', tone: 'peach', cls: 'wide', g: 'M4 18V8l8-4 8 4v10M9 18v-6h6v6' },
 ]
+
+
+beyond.push(
+  { id:'photo', t:'Photography', d:'I like finding a frame in the middle of an ordinary day.', note:'just one more shot', tone:'blue', cls:'wide', g:'M2 7h5l2-3h6l2 3h5v13H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0' },
+  { id:'edit', t:'Editing', d:'A small change in the crop or the light can change the whole mood.', note:'one last adjustment', tone:'blush', cls:'', g:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z' }
+)
+
+const learning: Skill[] = ['PyTorch','Stable-Baselines3','Gymnasium','Deep Reinforcement Learning','PPO','Reward Design','Model Training & Evaluation'].map((name): Skill =>
+  [name, 'Part of the offline reinforcement learning work in ShadowMesh.', 'proj-shadowmesh'])
+skills.push(
+  {group:'AI & ML',label:'Learning from sessions.',items:[...learning,['NumPy','Image processing for dental X-rays.','proj-dental']]},
+  {group:'Full-stack & security',label:'From request to response.',items:[
+    ['MERN Stack','Built backend features for a client application.','experience'],['Tailwind CSS','Styled the TrustNet frontend.','proj-trustnet'],['Framer Motion'],
+    ['JWT','Token authentication in TrustNet.','proj-trustnet'],['OAuth','Sign-in integration for TrustNet.','proj-trustnet'],
+    ['Frontend-Backend Integration','Connected REST endpoints to the client interface.','experience'],['Software Testing','Tested client application features.','experience'],['Debugging','Worked through issues with the development team.','experience'],
+    ['Role-Based Access Control'],['Password Hashing'],['Request Validation'],['Error Handling'],['API Security'],['API Documentation']]},
+  {group:'Cloud & deployment',label:'Getting it online.',items:[['AWS (basic)'],['Vercel','Hosts this portfolio.','top'],['CI/CD Pipelines']]}
+)
